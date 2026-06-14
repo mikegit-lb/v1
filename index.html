@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B1 Storytelling Vocabulary Drag-and-Drop | 5 Groups</title>
+<style>
+  :root {
+    --dark:#07111f;
+    --panel:#ffffff;
+    --gold:#c7a86d;
+    --blue:#4da3ff;
+    --soft:#f4f7fb;
+    --green:#2a9d8f;
+    --red:#e63946;
+    --ink:#1f2937;
+    --muted:#6b7280;
+  }
+
+  * { box-sizing:border-box; }
+
+  body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eef5ff, #fffaf0);
+    color:var(--ink);
+    line-height:1.55;
+  }
+
+  header {
+    background:
+      radial-gradient(circle at top left, rgba(77,163,255,.35), transparent 30%),
+      linear-gradient(135deg, var(--dark), #12345a);
+    color:white;
+    padding:42px 20px;
+    text-align:center;
+  }
+
+  header h1 {
+    margin:0 0 10px;
+    font-size: clamp(1.7rem, 4vw, 3rem);
+  }
+
+  header p {
+    margin:6px auto;
+    max-width:900px;
+    color:#e8eef7;
+  }
+
+  main {
+    max-width:1250px;
+    margin:0 auto;
+    padding:22px;
+  }
+
+  .panel {
+    background:var(--panel);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    margin-bottom:22px;
+  }
+
+  h2, h3 { color:var(--dark); }
+
+  .teacher-strip {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:14px;
+  }
+
+  .tip {
+    background:#f8fafc;
+    border-left:6px solid var(--blue);
+    padding:14px;
+    border-radius:12px;
+  }
+
+  .tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+    position:sticky;
+    top:0;
+    background:rgba(244,247,251,.95);
+    backdrop-filter:blur(8px);
+    z-index:10;
+    padding:12px 0;
+  }
+
+  .tab-btn {
+    border:0;
+    background:white;
+    color:var(--dark);
+    padding:11px 14px;
+    border-radius:999px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+  }
+
+  .tab-btn.active {
+    background:var(--dark);
+    color:white;
+  }
+
+  .toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    margin:14px 0 20px;
+  }
+
+  button.action {
+    border:0;
+    background:var(--dark);
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+  }
+
+  button.action:hover { background:#15385f; }
+
+  .score {
+    background:#edf6ff;
+    color:var(--dark);
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:bold;
+  }
+
+  .group-title {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #e5e7eb;
+    padding-bottom:10px;
+  }
+
+  .layout {
+    display:grid;
+    grid-template-columns:330px 1fr;
+    gap:20px;
+    align-items:start;
+  }
+
+  .word-bank {
+    background:#fff;
+    border-radius:16px;
+    padding:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.07);
+    position:sticky;
+    top:74px;
+    max-height:78vh;
+    overflow:auto;
+  }
+
+  .word-bank p {
+    color:var(--muted);
+    margin-top:0;
+  }
+
+  .word-list {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .word {
+    background:#edf6ff;
+    border:1px solid #bddcf5;
+    color:#12345a;
+    padding:8px 11px;
+    border-radius:999px;
+    font-weight:bold;
+    cursor:grab;
+    user-select:none;
+  }
+
+  .word:active { cursor:grabbing; }
+
+  .word.used {
+    opacity:.35;
+    pointer-events:none;
+  }
+
+  .questions {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:14px;
+  }
+
+  .question {
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:14px;
+    box-shadow:0 5px 16px rgba(0,0,0,.05);
+  }
+
+  .q-top {
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    min-height:62px;
+  }
+
+  .num {
+    background:var(--dark);
+    color:white;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 34px;
+    font-weight:bold;
+  }
+
+  .definition { font-size:.98rem; }
+
+  .dropzone {
+    margin-top:12px;
+    min-height:44px;
+    border:2px dashed #b8c7d9;
+    border-radius:12px;
+    background:#f8fafc;
+    color:#64748b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    text-align:center;
+    padding:8px;
+  }
+
+  .dropzone.dragover {
+    background:#fff8dc;
+    border-color:var(--gold);
+    color:#6b4c00;
+  }
+
+  .dropzone.filled {
+    background:#edf6ff;
+    border-style:solid;
+    color:#12345a;
+  }
+
+  .question.correct {
+    border:2px solid var(--green);
+    background:#f0fff9;
+  }
+
+  .question.incorrect {
+    border:2px solid var(--red);
+    background:#fff4f4;
+  }
+
+  .speaking {
+    background:#fff8dc;
+    border-left:7px solid var(--gold);
+    padding:16px;
+    border-radius:14px;
+    margin-top:20px;
+  }
+
+  .speaking li { margin:8px 0; }
+
+  .final-game {
+    background:linear-gradient(135deg, #07111f, #14365b);
+    color:white;
+    border-radius:18px;
+    padding:24px;
+  }
+
+  .final-game h2 { color:white; }
+
+  .final-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:12px;
+  }
+
+  .final-card {
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.18);
+    padding:14px;
+    border-radius:14px;
+  }
+
+  footer {
+    text-align:center;
+    color:#6b7280;
+    padding:26px;
+  }
+
+  @media (max-width:880px) {
+    .layout { grid-template-columns:1fr; }
+    .word-bank { position:static; max-height:none; }
+    .tabs { position:static; }
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>🎭 B1 Storytelling Vocabulary Drag-and-Drop</h1>
+  <p>100 words divided into 5 speaking-focused groups. Students match vocabulary, check answers, then activate the words through storytelling tasks.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>How to Use This Activity</h2>
+    <div class="teacher-strip">
+      <div class="tip"><strong>Step 1:</strong> Choose one vocabulary group.</div>
+      <div class="tip"><strong>Step 2:</strong> Drag words to the correct definitions.</div>
+      <div class="tip"><strong>Step 3:</strong> Check answers and review mistakes.</div>
+      <div class="tip"><strong>Step 4:</strong> Complete the speaking task under the activity.</div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <section class="panel" id="activity"></section>
+
+  <section class="final-game">
+    <h2>🏆 Final Storytelling Game: The 10-Word Challenge</h2>
+    <p>Students choose 2 words from each group and tell a 2–3 minute story. The story must have a clear beginning, problem, climax, and ending.</p>
+    <div class="final-grid">
+      <div class="final-card"><strong>Characters:</strong> Who is in the story?</div>
+      <div class="final-card"><strong>Plot:</strong> What happens?</div>
+      <div class="final-card"><strong>Actions:</strong> What do they do?</div>
+      <div class="final-card"><strong>Emotions:</strong> How do they feel?</div>
+      <div class="final-card"><strong>Connectors:</strong> How do events connect?</div>
+    </div>
+    <p><strong>Bonus:</strong> Add one unexpected twist and one emotional sentence: “I couldn’t believe my eyes.”</p>
+  </section>
+</main>
+
+<footer>
+  <p>Classroom-ready B1 ESL storytelling vocabulary activity.</p>
+</footer>
+
+<script>
+const GROUPS = {"Characters & People": [["character", "a person in a story"], ["hero", "a brave main character"], ["villain", "a bad or evil character"], ["stranger", "someone you do not know"], ["witness", "someone who sees something happen"], ["explorer", "someone who travels to discover new places"], ["inventor", "someone who creates new things"], ["detective", "someone who investigates mysteries"], ["friend", "someone you like and know well"], ["traveler", "someone who visits different places"], ["scientist", "someone who studies science"], ["teacher", "someone who helps people learn"], ["leader", "someone who guides a group"], ["neighbor", "someone who lives near you"], ["survivor", "someone who stays alive after danger"], ["victim", "someone hurt by a bad event"], ["suspect", "someone who may have done something wrong"], ["visitor", "someone who comes to a place for a short time"], ["performer", "someone who acts, sings, or speaks in front of people"], ["adventurer", "someone who enjoys exciting and risky experiences"]], "Story Events & Plot": [["adventure", "an exciting or unusual experience"], ["mystery", "something strange or difficult to explain"], ["journey", "a long trip or experience"], ["discovery", "finding something new"], ["challenge", "a difficult task or situation"], ["clue", "information that helps solve a problem"], ["secret", "information that is hidden from others"], ["danger", "the possibility of harm"], ["rescue", "saving someone from danger"], ["escape", "getting away from danger"], ["problem", "something difficult that must be solved"], ["solution", "the answer to a problem"], ["climax", "the most exciting part of a story"], ["twist", "an unexpected change in a story"], ["flashback", "a scene about an earlier time"], ["accident", "something bad that happens unexpectedly"], ["argument", "a disagreement or fight with words"], ["betrayal", "hurting someone who trusted you"], ["promise", "something you say you will definitely do"], ["lesson", "something useful learned from experience"]], "Action Verbs": [["notice", "to see or become aware of something"], ["realize", "to understand something suddenly"], ["wonder", "to think curiously about something"], ["decide", "to choose what to do"], ["investigate", "to look carefully for the truth"], ["follow", "to go after someone or something"], ["hide", "to go where people cannot see you"], ["whisper", "to speak very quietly"], ["scream", "to shout loudly because of fear or excitement"], ["survive", "to stay alive after danger"], ["disappear", "to become impossible to see or find"], ["appear", "to become visible or present"], ["remember", "to bring something back to your mind"], ["forget", "to be unable to remember something"], ["predict", "to say what you think will happen"], ["react", "to do or say something because of an event"], ["admit", "to say something is true, often unwillingly"], ["refuse", "to say no"], ["accept", "to say yes or agree"], ["warn", "to tell someone about possible danger"]], "Feelings & Emotions": [["terrified", "very scared"], ["nervous", "worried or anxious"], ["relieved", "happy because a problem is over"], ["shocked", "very surprised and upset"], ["confused", "unable to understand something"], ["excited", "very happy and interested"], ["curious", "wanting to know more"], ["proud", "happy because of something you did well"], ["brave", "ready to face danger or difficulty"], ["lonely", "sad because you are alone"], ["fear", "the feeling of being scared"], ["hope", "the feeling that something good may happen"], ["regret", "sadness about something you did or did not do"], ["courage", "the ability to do something scary"], ["trust", "belief that someone is honest or good"], ["happy", "feeling good or pleased"], ["angry", "feeling strong displeasure"], ["surprised", "feeling something unexpected has happened"], ["disappointed", "sad because something was not as good as expected"], ["grateful", "feeling thankful"]], "Storytelling Connectors & Language": [["suddenly", "very quickly and unexpectedly"], ["eventually", "after some time, in the end"], ["meanwhile", "at the same time"], ["luckily", "because of good luck"], ["unfortunately", "because of bad luck"], ["finally", "after a long time or at the end"], ["at first", "in the beginning"], ["after that", "next; following that event"], ["in the end", "finally; when everything finished"], ["all of a sudden", "very suddenly"], ["beginning", "the first part of a story"], ["middle", "the main part of a story"], ["ending", "the final part of a story"], ["setting", "the place and time of a story"], ["plot", "the events of a story"], ["imagination", "the ability to create ideas in your mind"], ["describe", "to say what someone or something is like"], ["explain", "to make something clear"], ["continue", "to keep going"], ["interrupt", "to stop someone while they are speaking"]]};
+const TASKS = {"Characters & People": ["Describe a mysterious character using 5 words from this group.", "Create a hero and a villain. Explain who they are and what they want.", "Tell your partner about a stranger who changed the story."], "Story Events & Plot": ["Create a problem, a clue, and a twist for a mystery story.", "Explain the climax of an imaginary adventure.", "Tell a 1-minute story using adventure, challenge, danger, and solution."], "Action Verbs": ["Tell what happened in a story using 8 action verbs.", "Act out 3 verbs. Your partner guesses and makes a sentence.", "Create a chase scene using follow, hide, scream, escape, and survive."], "Feelings & Emotions": ["Tell a story where the character feels 3 different emotions.", "Describe how a character changes from nervous to brave.", "Use terrified, relieved, shocked, and grateful in a short story."], "Storytelling Connectors & Language": ["Tell a story using at least 8 connectors from this group.", "Retell a boring story and improve it with better connectors.", "Create a clear beginning, middle, and ending for a 90-second story."]};
+let currentGroup = Object.keys(GROUPS)[0];
+let draggedWord = null;
+
+function safeId(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  Object.keys(GROUPS).forEach((name, index) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (name === currentGroup ? ' active' : '');
+    btn.textContent = `${index + 1}. ${name}`;
+    btn.onclick = () => {
+      currentGroup = name;
+      renderTabs();
+      renderActivity();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    tabs.appendChild(btn);
+  });
+}
+
+function renderActivity() {
+  const activity = document.getElementById('activity');
+  const items = GROUPS[currentGroup];
+
+  const wordHtml = items.map(([word], i) => `
+    <div class="word" draggable="true" id="${safeId(currentGroup)}-word-${i}" data-word="${escapeHtml(word)}">${escapeHtml(word)}</div>
+  `).join('');
+
+  const questionHtml = items.map(([word, definition], i) => `
+    <div class="question" data-answer="${escapeHtml(word)}">
+      <div class="q-top">
+        <div class="num">${i + 1}</div>
+        <div class="definition">${escapeHtml(definition)}</div>
+      </div>
+      <div class="dropzone" data-filled="" data-word-id="">Drop word here</div>
+    </div>
+  `).join('');
+
+  const taskHtml = TASKS[currentGroup].map(task => `<li>${escapeHtml(task)}</li>`).join('');
+
+  activity.innerHTML = `
+    <div class="group-title">
+      <h2>${escapeHtml(currentGroup)} <span style="color:#6b7280;font-size:1rem;">/ 20 words</span></h2>
+      <span class="score" id="scoreBox">Score: 0 / 20</span>
+    </div>
+
+    <div class="toolbar">
+      <button class="action" onclick="checkAnswers()">Check Answers</button>
+      <button class="action" onclick="showAnswers()">Show Answers</button>
+      <button class="action" onclick="resetActivity()">Reset This Group</button>
+    </div>
+
+    <div class="layout">
+      <aside class="word-bank">
+        <h3>Word Bank</h3>
+        <p>Drag these words to the definitions.</p>
+        <div class="word-list">${wordHtml}</div>
+      </aside>
+
+      <div class="questions">${questionHtml}</div>
+    </div>
+
+    <div class="speaking">
+      <h3>🗣️ Speaking Activation</h3>
+      <p>After matching the words, use them immediately in speaking. Accuracy first, then fluency.</p>
+      <ol>${taskHtml}</ol>
+    </div>
+  `;
+
+  attachDragEvents();
+}
+
+function attachDragEvents() {
+  document.querySelectorAll('.word').forEach(word => {
+    word.addEventListener('dragstart', event => {
+      draggedWord = event.target;
+      event.dataTransfer.setData('text/plain', event.target.dataset.word);
+    });
+  });
+
+  document.querySelectorAll('.dropzone').forEach(zone => {
+    zone.addEventListener('dragover', event => {
+      event.preventDefault();
+      zone.classList.add('dragover');
+    });
+
+    zone.addEventListener('dragleave', () => {
+      zone.classList.remove('dragover');
+    });
+
+    zone.addEventListener('drop', event => {
+      event.preventDefault();
+      zone.classList.remove('dragover');
+
+      if (!draggedWord) return;
+
+      const oldWordId = zone.dataset.wordId;
+      if (oldWordId) {
+        const oldWord = document.getElementById(oldWordId);
+        if (oldWord) oldWord.classList.remove('used');
+      }
+
+      zone.textContent = draggedWord.dataset.word;
+      zone.dataset.filled = draggedWord.dataset.word;
+      zone.dataset.wordId = draggedWord.id;
+      zone.classList.add('filled');
+
+      draggedWord.classList.add('used');
+
+      const question = zone.closest('.question');
+      question.classList.remove('correct', 'incorrect');
+
+      draggedWord = null;
+    });
+  });
+}
+
+function checkAnswers() {
+  let correct = 0;
+  const questions = document.querySelectorAll('.question');
+
+  questions.forEach(question => {
+    const answer = question.dataset.answer;
+    const zone = question.querySelector('.dropzone');
+    const given = zone.dataset.filled;
+
+    question.classList.remove('correct', 'incorrect');
+
+    if (given === answer) {
+      correct++;
+      question.classList.add('correct');
+    } else {
+      question.classList.add('incorrect');
+    }
+  });
+
+  document.getElementById('scoreBox').textContent = `Score: ${correct} / ${questions.length}`;
+}
+
+function showAnswers() {
+  document.querySelectorAll('.question').forEach(question => {
+    const answer = question.dataset.answer;
+    const zone = question.querySelector('.dropzone');
+
+    zone.textContent = answer;
+    zone.dataset.filled = answer;
+    zone.classList.add('filled');
+
+    const word = [...document.querySelectorAll('.word')].find(w => w.dataset.word === answer);
+    if (word) {
+      zone.dataset.wordId = word.id;
+      word.classList.add('used');
+    }
+
+    question.classList.remove('incorrect');
+    question.classList.add('correct');
+  });
+
+  document.getElementById('scoreBox').textContent = 'Score: 20 / 20';
+}
+
+function resetActivity() {
+  document.querySelectorAll('.dropzone').forEach(zone => {
+    zone.textContent = 'Drop word here';
+    zone.dataset.filled = '';
+    zone.dataset.wordId = '';
+    zone.classList.remove('filled', 'dragover');
+  });
+
+  document.querySelectorAll('.word').forEach(word => word.classList.remove('used'));
+  document.querySelectorAll('.question').forEach(q => q.classList.remove('correct', 'incorrect'));
+  document.getElementById('scoreBox').textContent = 'Score: 0 / 20';
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+renderTabs();
+renderActivity();
+</script>
+</body>
+</html>
